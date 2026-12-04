@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy X-Ray</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icon48.png" alt="" class="logo" width="28" height="28">
+    <div class="brand">
+      <div class="name">Privacy X-Ray</div>
+      <div class="site" id="site">Scanning…</div>
+    </div>
+    <div class="grade" id="grade" title="Privacy grade">
+      <span class="letter" id="gradeLetter">–</span>
+      <span class="score" id="gradeScore"></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="empty">Scanning this tab…</div>
+  </main>
+
+  <footer class="bottom">
+    <button id="export" class="btn primary" disabled>Export report (JSON)</button>
+    <button id="refresh" class="btn" title="Refresh now">Refresh</button>
+  </footer>
+  <div class="credit">100% local · nothing leaves your browser · by w8eyzzz</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

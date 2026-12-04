@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Privacy X-Ray",
+  "short_name": "Privacy X-Ray",
+  "version": "1.0.0",
+  "description": "See what a page does behind your back: trackers, third-party requests, cookies and fingerprinting. 100% local. By w8eyzzz.",
+  "homepage_url": "https://github.com/nexus-ygk",
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Privacy X-Ray",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "webRequest",
+    "cookies",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
